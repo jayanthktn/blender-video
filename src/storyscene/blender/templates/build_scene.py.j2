@@ -1,0 +1,6 @@
+# Generated wrapper — delegates to build_scene runtime with embedded manifest fallback.
+import json
+import sys
+from pathlib import Path
+
+_MANIFEST = json.loads("""{{ manifest_json | replace('"', '\\"') }}""")

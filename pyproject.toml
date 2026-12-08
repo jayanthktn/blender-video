@@ -1,0 +1,52 @@
+[tool.poetry]
+name = "storyscene-ai"
+version = "0.1.0"
+description = "Local-first AI-assisted Blender scene generator"
+authors = ["StoryScene AI"]
+readme = "README.md"
+packages = [{ include = "storyscene", from = "src" }]
+
+[tool.poetry.dependencies]
+python = ">=3.11,<3.13"
+pydantic = "^2.10"
+typer = { extras = ["all"], version = "^0.15" }
+rich = "^13.9"
+jinja2 = "^3.1"
+pyyaml = "^6.0"
+markdown-it-py = "^3.0"
+pillow = "^11.0"
+httpx = "^0.28"
+platformdirs = "^4.3"
+python-dotenv = "^1.0"
+imageio-ffmpeg = "^0.6"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3"
+pytest-cov = "^6.0"
+pytest-mock = "^3.14"
+ruff = "^0.9"
+mypy = "^1.14"
+
+[tool.poetry.scripts]
+storyscene = "storyscene.cli:app"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "blender: requires Blender executable",
+    "ollama: requires Ollama",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["storyscene"]

@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StorySceneManifest",
+  "type": "object",
+  "required": ["schema_version", "scene_id", "project_id", "title", "format", "duration_seconds"]
+}
